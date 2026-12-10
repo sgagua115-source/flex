@@ -1,0 +1,172 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101827;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.students {
+  padding: 100px 8%;
+  text-align: center;
+}
+
+.students h1 {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.students h1::first-letter {
+  color: #6c9cff;
+}
+
+.subtitle {
+  color: #9caac0;
+  margin-bottom: 60px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  position: relative;
+  padding: 45px 25px;
+  background: #1c293c;
+  border: 1px solid #34445e;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+
+.card::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: #426ff5;
+  opacity: 0.12;
+  border-radius: 50%;
+  top: -70px;
+  right: -50px;
+  transition: 0.5s;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 4px;
+  background: #6c9cff;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+.number {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: #71829e;
+}
+
+
+.avatar {
+  width: 85px;
+  height: 85px;
+  background: #426ff5;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  margin: 20px auto;
+}
+
+
+.card h2 {
+  margin: 20px 0 10px;
+}
+
+.card p {
+  color: #9caac0;
+  margin-bottom: 30px;
+}
+
+
+.card a {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: #426ff5;
+  padding: 12px 25px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+
+.card:hover {
+  transform: translateY(-15px);
+  border-color: #6c9cff;
+  box-shadow: 0 15px 35px #0005;
+}
+
+.card:hover::before {
+  transform: scale(1.5);
+}
+
+.card:nth-child(2) {
+  background: #202e47;
+}
+
+.card:not(:first-child) {
+  border-width: 2px;
+}
+
+.card a:hover {
+  background: white;
+  color: #426ff5;
+  transform: scale(1.08);
+}
+
+.card a:focus {
+  outline: 3px solid #9bbaff;
+  outline-offset: 4px;
+}
+
+.card a:active {
+  transform: scale(0.95);
+}
+
+::selection {
+  background: #003ef8;
+  color: white;
+}
+
+
+@media (max-width: 1000px) {
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .students {
+    padding: 60px 20px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .students h1 {
+    font-size: 32px;
+  }
+}
